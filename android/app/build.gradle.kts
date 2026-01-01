@@ -1,3 +1,5 @@
+// android/app/build.gradle.kts (UPDATED)
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -8,8 +10,10 @@ plugins {
 android {
     namespace = "com.example.gift"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
-
+    
+    // 🚨 FIX 2: Set the required NDK version for Firebase
+    ndkVersion = "27.0.12077973" 
+    
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -24,7 +28,10 @@ android {
         applicationId = "com.example.gift"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        
+        // 🚨 FIX 1: Increase minSdk version to 23 (required by Firebase)
+        minSdk = 23 
+        
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
